@@ -3,6 +3,7 @@
 import { Button } from "@/components/ui/button"
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
+import { SiteFooter } from "@/components/site-footer"
 import {
   ArrowRight,
   Brain,
@@ -382,39 +383,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="bg-gray-900 text-white py-12 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto">
-          <div className="flex flex-col md:flex-row justify-between items-center">
-            <div className="flex items-center space-x-2 mb-4 md:mb-0">
-              <Brain className="h-8 w-8 text-cyan-400" />
-              <span className="font-heading font-bold text-xl">ClinicalAI Research</span>
-            </div>
-            <div className="text-gray-400 text-center md:text-right">
-              <p>Research by Arshia Ilaty - Advancing healthcare through explainable AI</p>
-              <div className="flex items-center justify-center md:justify-end space-x-4 mt-2">
-                <a
-                  href="https://arshiailaty.github.io/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-cyan-400 transition-colors"
-                >
-                  <Globe className="h-4 w-4" />
-                </a>
-                <a
-                  href="https://www.linkedin.com/in/arshia-ilaty/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-cyan-400 transition-colors"
-                >
-                  <Linkedin className="h-4 w-4" />
-                </a>
-              </div>
-              <p className="text-sm mt-1">© 2025 Arshia Ilaty - Clinical AI Research Project</p>
-            </div>
-          </div>
-        </div>
-      </footer>
+      <SiteFooter />
 
       <link href="https://calendar.google.com/calendar/scheduling-button-script.css" rel="stylesheet" />
       <script src="https://calendar.google.com/calendar/scheduling-button-script.js" async></script>
