@@ -21,6 +21,8 @@ import {
   Globe,
 } from "lucide-react"
 
+const DEMO_BOOKING_URL = "https://calendar.app.google/xqZYidPPYoDsK6eM9"
+
 export default function HomePage() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-white via-cyan-50/30 to-amber-50/20">
@@ -45,9 +47,11 @@ export default function HomePage() {
               <a href="#contact" className="text-gray-600 hover:text-cyan-600 transition-colors">
                 Contact
               </a>
-              <Button className="bg-amber-500 hover:bg-amber-600 text-white">
-                Book Meeting
-                <Calendar className="ml-2 h-4 w-4" />
+              <Button asChild className="bg-amber-500 hover:bg-amber-600 text-white">
+                <a href={DEMO_BOOKING_URL} target="_blank" rel="noopener noreferrer">
+                  Book Meeting
+                  <Calendar className="ml-2 h-4 w-4" />
+                </a>
               </Button>
             </div>
           </div>
@@ -309,27 +313,11 @@ export default function HomePage() {
                 <CardDescription className="text-base mb-6">
                   Book a time to discuss research collaboration, methodology questions, or implementation strategies.
                 </CardDescription>
-                <div id="calendar-button-container">
-                  <script
-                    dangerouslySetInnerHTML={{
-                      __html: `
-                        (function() {
-                          if (typeof window !== 'undefined' && window.calendar) {
-                            window.calendar.schedulingButton.load({
-                              url: 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ3zoGl6LXyacYg8ED2-qYF-wx8PMYPqssH18DlBzrQvKcIfU1p-AUxFSRfldVC9fgaeJO0Xoy01?gv=true',
-                              color: '#0891b2',
-                              label: 'Book an appointment',
-                              target: document.getElementById('calendar-button-container'),
-                            });
-                          }
-                        })();
-                      `,
-                    }}
-                  />
-                </div>
-                <Button className="bg-cyan-600 hover:bg-cyan-700 text-white w-full">
-                  Book an Appointment
-                  <Calendar className="ml-2 h-4 w-4" />
+                <Button asChild className="bg-cyan-600 hover:bg-cyan-700 text-white w-full">
+                  <a href={DEMO_BOOKING_URL} target="_blank" rel="noopener noreferrer">
+                    Book an Appointment
+                    <Calendar className="ml-2 h-4 w-4" />
+                  </a>
                 </Button>
               </CardHeader>
             </Card>
@@ -385,8 +373,6 @@ export default function HomePage() {
 
       <SiteFooter />
 
-      <link href="https://calendar.google.com/calendar/scheduling-button-script.css" rel="stylesheet" />
-      <script src="https://calendar.google.com/calendar/scheduling-button-script.js" async></script>
     </div>
   )
 }
